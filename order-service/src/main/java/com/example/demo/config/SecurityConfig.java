@@ -11,6 +11,8 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+import org.springframework.http.HttpMethod;
+
 import java.nio.charset.StandardCharsets;
 
 import javax.crypto.spec.SecretKeySpec;
@@ -34,7 +36,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // catálogo de produtos fica público: não é dado sensível,
                 // e o order-service também precisa consultar sem se autenticar como usuário
-                .requestMatchers("GET", "/produtos/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/orders/stream").permitAll()
                 .anyRequest().authenticated())
             .oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()));
         return http.build();
