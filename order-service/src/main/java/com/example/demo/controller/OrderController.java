@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
 import com.example.demo.dto.CreateOrderRequest;
 import com.example.demo.model.Order;
 import com.example.demo.repository.OrderRepository;
@@ -43,11 +44,12 @@ public class OrderController {
         return repository.findAll(Sort.by(Sort.Direction.DESC, "id"));
     }
 
-    @GetMapping(path = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public SseEmitter stream() {
-        return statusStream.inscrever();
-    }
-
+    
+@CrossOrigin(origins = "*", methods = RequestMethod.GET)
+@GetMapping(path = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+public SseEmitter stream() {
+    return statusStream.inscrever();
+}
     @GetMapping("/{id}")
     public ResponseEntity<Order> buscar(@PathVariable("id") Long id) {
         return repository.findById(id)
