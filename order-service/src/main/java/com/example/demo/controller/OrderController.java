@@ -44,8 +44,6 @@ public class OrderController {
         return repository.findAll(Sort.by(Sort.Direction.DESC, "id"));
     }
 
-    
-@CrossOrigin(origins = "*", methods = RequestMethod.GET)
 @GetMapping(path = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
 public SseEmitter stream() {
     return statusStream.inscrever();
